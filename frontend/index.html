@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Matcher | Enterprise Screening</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .modal { display: none; }
+        .modal.show { display: flex; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Professional Staggered Animation */
+        @keyframes entry {
+            0% { transform: translateY(30px); opacity: 0; filter: blur(10px); }
+            100% { transform: translateY(0); opacity: 1; filter: blur(0); }
+        }
+        .animate-entry { 
+            opacity: 0;
+            animation: entry 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; 
+        }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Glassmorphism for sub-nav */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden">
+    <!-- Fixed Navigation Wrapper -->
+    <div class="fixed top-0 left-0 right-0 z-[100]">
+        <!-- Main Header -->
+        <header class="bg-white border-b border-slate-100 h-16 flex items-center shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 p-2 rounded-xl shadow-md shadow-blue-200">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <span class="text-xl font-black tracking-tight text-slate-900">Resume<span class="text-blue-600">Screener</span></span>
+                </div>
+                <div class="hidden sm:flex items-center gap-4 text-xs font-bold text-slate-400 uppercase tracking-widest">
+                    <span class="flex items-center gap-2"><span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> AI Engine Online</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="glass-nav border-b border-slate-200/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <nav class="-mb-px flex space-x-8 overflow-x-auto no-scrollbar" aria-label="Tabs">
+                    <button class="tab-btn active border-blue-600 text-blue-600 whitespace-nowrap py-4 px-2 border-b-2 font-black text-xs uppercase tracking-widest transition-all" data-tab="upload">Upload Hub</button>
+                    <button class="tab-btn border-transparent text-slate-400 hover:text-slate-600 hover:border-slate-300 whitespace-nowrap py-4 px-2 border-b-2 font-bold text-xs uppercase tracking-widest transition-all" data-tab="matches">Market Matcher</button>
+                    <button class="tab-btn border-transparent text-slate-400 hover:text-slate-600 hover:border-slate-300 whitespace-nowrap py-4 px-2 border-b-2 font-bold text-xs uppercase tracking-widest transition-all" data-tab="analyze">Deep compatibility</button>
+                    <button class="tab-btn border-transparent text-slate-400 hover:text-slate-600 hover:border-slate-300 whitespace-nowrap py-4 px-2 border-b-2 font-bold text-xs uppercase tracking-widest transition-all" data-tab="results">History</button>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full mt-36">
+        
+        <!-- Upload Tab -->
+        <section id="upload" class="tab-content active">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Left Sticky Sidebar: Upload -->
+                <div class="lg:col-span-4 sticky top-40 space-y-6">
+                    <div class="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm p-8 transition-all hover:shadow-xl hover:shadow-slate-200/50">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-black text-slate-900 tracking-tighter uppercase">Upload</h2>
+                            <div class="bg-blue-50 text-blue-600 p-2 rounded-xl">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                            </div>
+                        </div>
+                        
+                        <div id="uploadArea" class="border-2 border-dashed border-slate-200 rounded-3xl p-8 text-center hover:bg-slate-50 hover:border-blue-400 transition-all cursor-pointer group mb-6">
+                            <div class="bg-slate-100 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:bg-blue-50 transition-all duration-500">
+                                <svg class="w-8 h-8 text-slate-400 group-hover:text-blue-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            </div>
+                            <span class="block text-sm font-black text-slate-900 tracking-tight">Drop files here</span>
+                            <span class="block text-[10px] uppercase tracking-[0.2em] text-slate-400 mt-2 font-bold italic underline decoration-blue-500/30">Max 20 Files</span>
+                            <input type="file" id="fileInput" multiple accept=".pdf,.docx,.doc,.txt" class="hidden">
+                        </div>
+
+                        <div id="fileList" class="space-y-3 max-h-48 overflow-y-auto pr-2 no-scrollbar"></div>
+                        <div id="analysisStatus" class="mt-4"></div>
+                    </div>
+
+                    <div class="bg-slate-900 rounded-[2rem] p-6 text-white overflow-hidden relative">
+                        <div class="relative z-10">
+                            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Active Model</p>
+                            <p class="text-sm font-bold tracking-tight">Cohere command-a-03-2025</p>
+                        </div>
+                        <svg class="absolute -right-4 -bottom-4 w-24 h-24 text-white/5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                    </div>
+                </div>
+
+                <!-- Right: Directory Grid -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="flex items-center justify-between px-4">
+                        <div class="flex items-center gap-4">
+                            <h3 class="text-xs font-black text-slate-400 uppercase tracking-[0.4em]">Candidate Directory</h3>
+                            <div class="h-px w-20 bg-slate-200"></div>
+                        </div>
+                        <span id="candidateCount" class="text-[10px] font-black bg-blue-600 text-white px-3 py-1 rounded-full shadow-lg shadow-blue-100 uppercase tracking-tighter">0 PROFILES</span>
+                    </div>
+                    
+                    <div id="candidatesList" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Staggered entries via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other Tabs (Stay centered for focus) -->
+        <section id="matches" class="tab-content">
+            <div class="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm p-10 max-w-4xl mx-auto">
+                <h2 class="text-2xl font-black text-slate-900 mb-8 tracking-tighter uppercase text-center sm:text-left">Market Matcher</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-end">
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Target Profile</label>
+                        <select id="matchCandidateSelect" class="w-full bg-slate-50 border border-slate-200 rounded-3xl px-6 py-5 text-sm font-bold focus:ring-4 focus:ring-blue-500/10 outline-none transition-all appearance-none cursor-pointer">
+                            <option value="">Select candidate profile...</option>
+                        </select>
+                    </div>
+                    <button id="findJobsBtn" class="bg-slate-900 hover:bg-blue-600 text-white font-black py-5 px-8 rounded-3xl text-xs uppercase tracking-[0.2em] transition-all shadow-xl shadow-slate-200 flex items-center justify-center gap-3">
+                        Find Jobs ↗
+                    </button>
+                </div>
+                <div id="matchStatus" class="mt-8"></div>
+                <div id="jobMatchesList" class="mt-12 space-y-6"></div>
+            </div>
+        </section>
+
+        <section id="analyze" class="tab-content">
+            <div class="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm p-10 max-w-4xl mx-auto">
+                <h2 class="text-2xl font-black text-slate-900 mb-8 tracking-tighter uppercase">Deep compatibility</h2>
+                <div class="space-y-8">
+                    <div>
+                        <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Job Description</label>
+                        <textarea id="jobDescription" rows="10" class="w-full bg-slate-50 border border-slate-200 rounded-[2rem] px-8 py-6 text-sm font-medium focus:ring-4 focus:ring-blue-500/10 outline-none transition-all resize-none" placeholder="Paste full JD details here..."></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-end">
+                        <div>
+                            <label class="block text-xs font-black text-slate-400 uppercase tracking-widest mb-4">Select Candidate</label>
+                            <select id="candidateSelect" class="w-full bg-slate-50 border border-slate-200 rounded-3xl px-6 py-5 text-sm font-bold focus:ring-4 focus:ring-blue-500/10 outline-none transition-all appearance-none cursor-pointer">
+                                <option value="">Select candidate...</option>
+                            </select>
+                        </div>
+                        <button id="analyzeBtn" class="bg-slate-900 hover:bg-blue-600 text-white font-black py-5 px-8 rounded-3xl text-xs uppercase tracking-[0.2em] transition-all shadow-xl shadow-slate-200">
+                            Analyze Fit ⚡
+                        </button>
+                    </div>
+                    <div id="analysisStatus" class="mt-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="results" class="tab-content">
+            <div class="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-10 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                    <h2 class="text-2xl font-black text-slate-900 tracking-tighter uppercase">History</h2>
+                    <input type="text" id="searchBox" placeholder="Filter records..." class="bg-slate-50 border border-slate-200 rounded-3xl px-8 py-4 text-sm font-bold focus:ring-4 focus:ring-blue-500/10 outline-none w-full sm:w-80 transition-all">
+                </div>
+                <div id="resultsList" class="p-6 space-y-4 bg-slate-50/30"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="detailModal" class="modal fixed inset-0 z-[200] bg-slate-900/60 backdrop-blur-md items-center justify-center p-4">
+        <div class="bg-white rounded-[3rem] shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col relative transition-all">
+            <button class="close absolute top-10 right-10 text-slate-300 hover:text-slate-900 p-3 rounded-full hover:bg-slate-50 transition-all z-10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div id="detailContent" class="p-14 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
